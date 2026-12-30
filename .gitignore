@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+secrets.yaml
+deployment/local/
+private/
+*.sqlite*
+.coverage

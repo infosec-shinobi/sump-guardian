@@ -1,0 +1,5 @@
+[project]
+name = "sump-guardian"
+version = "0.1.0"
+description = "Local-first read-only sump pump observability"
+requires-python = ">=3.13"

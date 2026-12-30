@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run standard-library regression tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Exercise synthetic CLI
+        run: PYTHONPATH=src python -m sump_guardian.simulator --scenario normal > /tmp/sg-synthetic.jsonl
